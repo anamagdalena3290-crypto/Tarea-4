@@ -170,7 +170,7 @@ with tab2:
             df_plot_est = dff_pm10.dropna(subset=["Tipo de Estación"])
             orden_est = df_plot_est["Tipo de Estación"].value_counts().index
             
-            fig1, ax1 = plt.subplots(figsize=(6, 4.2))
+            fig1, ax1 = plt.subplots(figsize=(5, 3))
             sns.countplot(
                 data=df_plot_est, 
                 x="Tipo de Estación", 
@@ -181,35 +181,35 @@ with tab2:
                 legend=False
             )
             for container in ax1.containers:
-                ax1.bar_label(container, fmt="%d", padding=3, fontsize=9)
-            ax1.set_title("Cantidad de mediciones de PM10 por tipo de estación", fontsize=11, fontweight="bold")
-            ax1.set_xlabel("Tipo de Estación")
-            ax1.set_ylabel("Cantidad de mediciones")
-            ax1.set_ylim(0, ax1.get_ylim()[1] * 1.12)
+                ax1.bar_label(container, fmt="%d", padding=2, fontsize=9)
+            ax1.set_title("Cantidad de mediciones de PM10 por tipo de estación", fontsize=10, fontweight="bold")
+            ax1.set_xlabel("Tipo de Estación", fontsize=9)
+            ax1.set_ylabel("Cantidad de mediciones", fontsize=9)
             # Sin líneas horizontales y muescas visibles solo en el eje Y
+            ax1.tick_params(axis="x", labelsize=9, bottom=False)
+            ax1.tick_params(axis="y", which="both", direction="out", length=4, width=1, labelsize=9, left=True)
+            ax1.set_ylim(0, ax1.get_ylim()[1] * 1.12)
             ax1.grid(False)
-            ax1.tick_params(axis="y", which="both", direction="out", length=5, width=1.1, left=True)
-            ax1.tick_params(axis="x", which="both", bottom=False)
-            plt.tight_layout()
+            plt.tight_layout()        
             
-            st.pyplot(fig1)
+            st.pyplot(fig1, use_container_width=False)
             st.markdown("📌 **Lectura:**  La gran mayoría de las mediciones provienen de estaciones Fijas, que operan de forma permanente.")
                        
         # --- GRÁFICO 2: Rango habitual y valores altos de Promedio (Boxplot) ---
         with col_g2:
             st.subheader("2. ¿Cuáles son los valores habituales de PM10?")
             
-            fig2, ax2 = plt.subplots(figsize=(6, 4.2))
-            sns.boxplot(data=dff_pm10, y="Promedio", color="lightblue", ax=ax2)
-            ax2.set_title("Distribución de los datos de PM10", fontsize=11, fontweight="bold")
-            ax2.set_ylabel("Concentración promedio (µg/m³)")
+            fig2, ax2 = plt.subplots(figsize=(5, 3))
+            sns.boxplot(data=dff_pm10, y="Promedio", color="lightblue", width=0.45, ax=ax2)
+            ax2.set_title("Distribución de los datos de PM10", fontsize=10, fontweight="bold")
+            ax2.set_ylabel("Concentración promedio (µg/m³)", fontsize=9)
             # Sin líneas horizontales; muescas visibles solo en el eje Y
-            ax2.grid(False)
-            ax2.tick_params(axis="y", which="both", direction="out", length=5, width=1.1, left=True)
+            ax2.tick_params(axis="y", which="both", direction="out", length=4, width=1, labelsize=9, left=True,)
             ax2.tick_params(axis="x", which="both", bottom=False)
+            ax2.grid(False)
             plt.tight_layout()
            
-            st.pyplot(fig2)
+            st.pyplot(fig2, use_container_width=False)
             st.markdown("📌 **Lectura:** La caja azul encierra la mitad de las mediciones habituales y los puntos superiores indican niveles inusualmente altos o picos de PM10.")
 
         st.markdown("---")
