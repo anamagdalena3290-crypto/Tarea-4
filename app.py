@@ -10,7 +10,7 @@ from scipy import stats
 # Configuración de página
 
 st.set_page_config(
-    page_title="Calidad del Aire en Colombia (PM10 y PM2.5)",
+    page_title="Calidad del Aire en Colombia - Contaminantes PM10 y PM2.5",
     layout="wide",
 )
 
@@ -101,9 +101,9 @@ if dff.empty:
 
 st.title("¿Cómo ha sido la calidad del aire en Colombia del 2011–2025?")
 st.write(
-    "Este tablero muestra mediciones del IDEAM sobre **PM10** y **PM2.5**, "
-    "que son partículas muy pequeñas de polvo, humo o ceniza que flotan en el aire que pueden respirarse y hacer daño a la salud. "
-    "El **PM2.5** es aún más fino que el **PM10**."
+    "Este tablero presenta las mediciones del IDEAM (Instituto de Estudios Ambientales) sobre los contaminantes **PM10** y **PM2.5** en Colombia. "
+    "Estos contaminantes son partículas muy pequeñas de polvo, humo o ceniza que flotan en el aire que pueden respirarse y hacer daño a la salud. "
+    "El contaminante **PM2.5** (2 micras) es aún más pequeño que el contaminante**PM10** (10 micras)."
 )
 
 c1, c2, c3, c4 = st.columns(4)
@@ -154,7 +154,7 @@ with tab1:
 # TAB 2 : Visualizaciones (Enfocadas en PM10)
 with tab2:
     st.header("Tres datos importantes de PM10")
-    st.write("Estas gráficas muestran únicamente los datos de **PM10** que cumplen con los filtros seleccionados.")
+    st.write("Estas gráficas muestran únicamente los datos del contaminate **PM10** que cumplen con los filtros seleccionados.")
 
     # Subconjunto filtrado específicamente para PM10
     dff_pm10 = dff[dff["Variable"] == "PM10"].copy()
@@ -170,7 +170,7 @@ with tab2:
             df_plot_est = dff_pm10.dropna(subset=["Tipo de Estación"])
             orden_est = df_plot_est["Tipo de Estación"].value_counts().index
             
-            fig1, ax1 = plt.subplots(figsize=(7, 4.5))
+            fig1, ax1 = plt.subplots(figsize=(7, 4.2))
             sns.countplot(
                 data=df_plot_est, 
                 x="Tipo de Estación", 
@@ -189,45 +189,47 @@ with tab2:
             plt.tight_layout()
             
             st.pyplot(fig1)
-            st.caption("La gran mayoría de las mediciones provienen de estaciones Fijas, que operan de forma permanente.")
-
+            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> La gran mayoría de las mediciones provienen de estaciones Fijas, que operan de forma permanente.</p>", unsafe_allow_html=True)
+                       
         # --- GRÁFICO 2: Rango habitual y valores altos de Promedio (Boxplot) ---
         with col_g2:
             st.subheader("2. ¿Cuál es el nivel habitual y cuándo hay picos altos?")
             
-            fig2, ax2 = plt.subplots(figsize=(7, 4.5))
+            fig2, ax2 = plt.subplots(figsize=(7, 4.2))
             sns.boxplot(data=dff_pm10, y="Promedio", color="lightblue", ax=ax2)
             ax2.set_title("Distribución del promedio de PM10 y valores altos", fontsize=11, fontweight="bold")
             ax2.set_ylabel("Concentración promedio (µg/m³)")
             plt.tight_layout()
             
             st.pyplot(fig2)
-            st.caption("La caja muestra dónde se concentra la mitad de los datos; los puntos arriba señalan episodios con niveles inusualmente altos.")
+            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> La caja azul encierra la mitad de las mediciones habituales y los puntos superiores indican niveles inusualmente altos de PM10.</p>", unsafe_allow_html=True)
 
         st.markdown("---")
         
         # --- GRÁFICO 3: Tendencia Temporal por Año (PM10) ---
-        st.subheader("3. ¿Cómo ha cambiado el PM10 a lo largo de los años?")
-        df_temp = dff_pm10.groupby("Año")["Promedio"].mean().reset_index()
-        
-        fig3, ax3 = plt.subplots(figsize=(10, 4.5))
-        sns.lineplot(data=df_temp, x="Año", y="Promedio", marker="o", color="#1e3a8a", linewidth=2.2, ax=ax3)
-        ax3.set_title("Promedio anual de PM10 en Colombia", fontsize=12, fontweight="bold")
-        ax3.set_xlabel("Año")
-        ax3.set_ylabel("Concentración promedio (µg/m³)")
-        ax3.set_xticks(sorted(df_temp["Año"].unique()))
-        plt.tight_layout()
-        
-        st.pyplot(fig3)
-        st.caption("Se observa una disminución en el promedio anual de PM10 a lo largo del periodo consultado.")
+        col_center1, col_center2, col_center3 = st.columns([1, 8, 1])
+        with col_center2:
+            st.subheader("3. ¿Cómo ha cambiado el PM10 a lo largo de los años?")
+            df_temp = dff_pm10.groupby("Año")["Promedio"].mean().reset_index()
+
+            fig3, ax3 = plt.subplots(figsize=(8, 3.8))
+            sns.lineplot(data=df_temp, x="Año", y="Promedio", marker="o", color="#1e3a8a", linewidth=2.2, ax=ax3)
+            ax3.set_title("Promedio anual de PM10 en Colombia", fontsize=11, fontweight="bold")
+            ax3.set_xlabel("Año de monitoreo", fontsize=10)
+            ax3.set_ylabel("Concentración promedio (µg/m³)", fontsize=10)
+            ax3.set_xticks(sorted(df_temp["Año"].unique()))
+            ax3.grid(False)
+            plt.tight_layout()
+
+            st.pyplot(fig3)
+            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> Se ve una disminución del promedio anual nacional de PM10 durante el periodo del 2011 al 2025.</p>", unsafe_allow_html=True)
 
 # TAB 3: Validación estadística (PM10 vs PM2.5)
 
 with tab3:
-    st.header("¿Los niveles de PM10 y PM2.5 son realmente distintos?")
+    st.header("¿Hay diferencia entre las concentraciones de PM10 y PM2.5?")
     st.write(
-        "Comparamos el nivel promedio de **PM10** frente al de **PM2.5** para saber si la diferencia "
-        "observada es clara o si podría deberse al azar."
+        "Comparamos el nivel promedio de concentraciones de **PM10** y **PM2.5** para saber si la diferencia observada es clara o si podría deberse al azar."
     )
 
     grupo_pm10 = dff.loc[dff["Variable"] == "PM10", "Promedio"].dropna()
@@ -242,20 +244,18 @@ with tab3:
          
         if p_val < 0.05:
             st.success(
-                "Sí hay una diferencia clara entre el nivel promedio de PM10 y el de PM2.5 "
-                "en los datos seleccionados, no parece ser casualidad."
+                "Los datos muestran una diferencia clara entre el PM10 y el PM2,5"
             )
         else:
             st.info(
-                "Con los filtros actuales, la diferencia entre PM10 y PM2.5 no es lo suficientemente clara "
-                "como para descartar el azar."
+                "Con los filtros actuales, la diferencia entre PM10 y PM2.5 no es lo suficientemente clara para descartar la casualidad."
             )
 
         with st.expander("Detalle técnico de la prueba estadística"):
             st.write("Prueba aplicada: t de Student para dos grupos independientes (sin asumir varianzas iguales).")
             st.write(f"Estadístico t: {t_stat:.4f}")
             st.write(f"Valor p (p-value): {p_val:.4e}")
-            st.write("Regla usada: se considera diferencia estadísticamente significativa si p-value < 0.05.")
+            st.write("Criterio: si p-value < 0.05, se rechaza la hipótesis nula de promedios iguales.")
     else:
         st.warning(
             "Para hacer esta comparación se necesitan datos tanto de **PM10** como de **PM2.5**. "
@@ -267,18 +267,18 @@ with tab4:
     st.header("En pocas palabras")
     st.markdown("""
     ### ¿Qué se analizó?
-    Se revisaron los registros de calidad del aire del IDEAM entre el 2011 y el 2025, para el contaminante **PM10** y comparando su nivel promedio con el contaminante **PM2.5**[cite: 29, 37, 38].
+    Se revisaron los registros de calidad del aire del IDEAM entre el año 2011 y el 2025, para el contaminante **PM10** y comparando su nivel promedio con el contaminante **PM2.5**.
 
     ### ¿Qué se encontró?
-    * **Más datos de estaciones Fijas:** Cerca de 9 de cada 10 mediciones de PM10 vienen de estaciones Fijas, mientras que las Indicativas aportan una porción mucho menor[cite: 44].
-    * **Valores altos puntuales:** La mayor parte de las mediciones de PM10 se ubica en un rango moderado, pero existen episodios con concentraciones bastante más altas que elevan el promedio general[cite: 37, 45].
-    * **Baja en el tiempo:** A lo largo de los años analizados, el promedio anual de PM10 ha disminuido[cite: 38, 50].
-    * **PM10 mayor que PM2.5:** En promedio, el PM10 registra concentraciones más altas que el PM2.5, algo esperado porque el PM10 abarca partículas de mayor tamaño además de las más finas[cite: 37].
+    * **Predominio de monitoreo continuo:** cerca del **90%** de las mediciones registradas de PM10 provienen de estaciones de monitoreo de tipo **Fija**, lo que demuestra que el seguimiento de la calidad del aire en el país se apoya en infraestructura permanente.
+    * **Valores altos puntuales:** la mayor parte de las mediciones de PM10 se ubica en un rango moderado, pero existen picos con concentraciones bastante más altas que elevan el promedio general.
+    * **Descenso de la cantidad de PM10:** a lo largo de los años analizados, el promedio anual de PM10 ha disminuido.
+    * **PM10 mayor que PM2.5:** el promedio de PM10 es mayor que el de PM2.5 y respalda la relación que indica que PM2.5 está retenida dentro del material particulado más grueso.
 
     ### ¿Qué significa esto?
-    Que el panorama nacional ha mejorado con el tiempo en términos de promedio, pero aún existen momentos o lugares con picos altos de contaminación que merecen atención, especialmente porque las recomendaciones de salud (como las de la OMS) son más exigentes que los promedios más altos registrados[cite: 37, 38]. También conviene tener en cuenta que los datos provienen principalmente de los puntos donde existen estaciones instaladas, por lo que no cubren por igual todo el territorio[cite: 32, 55].
+    Aunque los datos se ubican dentro de los valores permisibles fijados por la norma colombiana (Resolución 2254 de 2017: 50 µg/m³ para PM10), la presencia constante de picos elevados podrían implicar riesgos para la salud respiratoria. Y, además, las concentraciones registradas se mantienen por encima de las recomendaciones de la Organización Mundial de la Salud (15 µg/m³).
 
     ### ¿Qué se recomienda?
-    * Dar seguimiento cercano a los lugares y épocas donde aparecen los valores más altos de PM10[cite: 37].
-    * Complementar estas mediciones con información del clima (como lluvias, vientos o temporadas secas) y del entorno local para entender mejor cuándo se acumulan las partículas, para evitar sacar conclusiones de causa y efecto solo con este gráfico[cite: 37, 39, 57].
+    * Dar seguimiento cercano a los lugares y épocas donde aparecen los valores más altos de PM10.
+    * Complementar estas mediciones con información del clima (como lluvias, vientos o temporadas secas) y del entorno local para entender mejor cuándo se acumulan las partículas, para evitar sacar conclusiones de causa y efecto.
     """)
