@@ -71,7 +71,7 @@ with st.sidebar:
         "Nivel promedio (µg/m³)",
         min_value=min_prom,
         max_value=max_prom,
-        value=(min_prom, max_prom)
+        value=(min_prom, max_prom),
         help="µg/m³ significa microgramos por metro cúbico de aire: cuánto material hay suspendido en el aire.",
     )
     
