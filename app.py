@@ -166,7 +166,7 @@ with tab2:
 
         # --- GRÁFICO 1: Cantidad de mediciones por Tipo de Estación ---        
         with col_g1:
-            st.subheader("1. ¿De dónde vienen más mediciones de PM10?")
+            st.subheader("1. ¿Qué tipo de estaciones miden el PM10?")
             df_plot_est = dff_pm10.dropna(subset=["Tipo de Estación"])
             orden_est = df_plot_est["Tipo de Estación"].value_counts().index
             
@@ -186,23 +186,31 @@ with tab2:
             ax1.set_xlabel("Tipo de Estación")
             ax1.set_ylabel("Cantidad de mediciones")
             ax1.set_ylim(0, ax1.get_ylim()[1] * 1.12)
+            # Sin líneas horizontales y muescas visibles solo en el eje Y
+            ax1.grid(False)
+            ax1.tick_params(axis="y", which="both", direction="out", length=5, width=1.1, left=True)
+            ax1.tick_params(axis="x", which="both", bottom=False)
             plt.tight_layout()
             
             st.pyplot(fig1)
-            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> La gran mayoría de las mediciones provienen de estaciones Fijas, que operan de forma permanente.</p>", unsafe_allow_html=True)
+            st.markdown("📌 **Lectura:**  La gran mayoría de las mediciones provienen de estaciones Fijas, que operan de forma permanente.")
                        
         # --- GRÁFICO 2: Rango habitual y valores altos de Promedio (Boxplot) ---
         with col_g2:
-            st.subheader("2. ¿Cuál es el nivel habitual y cuándo hay picos altos?")
+            st.subheader("2. ¿Cuáles son los valores habituales de PM10?")
             
             fig2, ax2 = plt.subplots(figsize=(7, 4.2))
             sns.boxplot(data=dff_pm10, y="Promedio", color="lightblue", ax=ax2)
-            ax2.set_title("Distribución del promedio de PM10 y valores altos", fontsize=11, fontweight="bold")
+            ax2.set_title("Distribución de los datos de PM10", fontsize=11, fontweight="bold")
             ax2.set_ylabel("Concentración promedio (µg/m³)")
+            # Sin líneas horizontales; muescas visibles solo en el eje Y
+            ax2.grid(False)
+            ax2.tick_params(axis="y", which="both", direction="out", length=5, width=1.1, left=True)
+            ax2.tick_params(axis="x", which="both", bottom=False)
             plt.tight_layout()
-            
+           
             st.pyplot(fig2)
-            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> La caja azul encierra la mitad de las mediciones habituales y los puntos superiores indican niveles inusualmente altos de PM10.</p>", unsafe_allow_html=True)
+            st.markdown("📌 **Lectura:** La caja azul encierra la mitad de las mediciones habituales y los puntos superiores indican niveles inusualmente altos o picos de PM10.")
 
         st.markdown("---")
         
@@ -233,7 +241,7 @@ with tab2:
             plt.tight_layout()
 
             st.pyplot(fig3)
-            st.markdown("<p style='font-size: 16px; color: #334155;'>📌 <b>Lectura:</b> Se ve una disminución del promedio anual nacional de PM10 durante el periodo del 2011 al 2025.</p>", unsafe_allow_html=True)
+            st.markdown("📌 **Lectura:** Se ve una disminución del promedio anual nacional de PM10 durante el periodo del 2011 al 2025.")
 
 # TAB 3: Validación estadística (PM10 vs PM2.5)
 
