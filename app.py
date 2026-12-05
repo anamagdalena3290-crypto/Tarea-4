@@ -170,7 +170,7 @@ with tab2:
             df_plot_est = dff_pm10.dropna(subset=["Tipo de Estación"])
             orden_est = df_plot_est["Tipo de Estación"].value_counts().index
             
-            fig1, ax1 = plt.subplots(figsize=(7, 4.2))
+            fig1, ax1 = plt.subplots(figsize=(6, 4.2))
             sns.countplot(
                 data=df_plot_est, 
                 x="Tipo de Estación", 
@@ -199,7 +199,7 @@ with tab2:
         with col_g2:
             st.subheader("2. ¿Cuáles son los valores habituales de PM10?")
             
-            fig2, ax2 = plt.subplots(figsize=(7, 4.2))
+            fig2, ax2 = plt.subplots(figsize=(6, 4.2))
             sns.boxplot(data=dff_pm10, y="Promedio", color="lightblue", ax=ax2)
             ax2.set_title("Distribución de los datos de PM10", fontsize=11, fontweight="bold")
             ax2.set_ylabel("Concentración promedio (µg/m³)")
