@@ -209,20 +209,31 @@ with tab2:
         # --- GRÁFICO 3: Tendencia Temporal por Año (PM10) ---
         col_center1, col_center2, col_center3 = st.columns([1, 8, 1])
         with col_center2:
-            st.subheader("3. ¿Cómo ha cambiado el PM10 a lo largo de los años?")
-            df_temp = dff_pm10.groupby("Año")["Promedio"].mean().reset_index()
+            st.subheader("3. ¿Cómo ha cambiado la concentración del PM10 a lo largo de los años?")
+            df_temp = (dff_pm10.groupby("Año")["Promedio"].mean().reset_index().sort_values("Año"))
 
             fig3, ax3 = plt.subplots(figsize=(8, 3.8))
             sns.lineplot(data=df_temp, x="Año", y="Promedio", marker="o", color="#1e3a8a", linewidth=2.2, ax=ax3)
-            ax3.set_title("Promedio anual de PM10 en Colombia", fontsize=11, fontweight="bold")
+            # Marcas en el eje X
+            anios = sorted(df_temp["Año"].unique())
+            ax3.set_xticks(anios)
+            ax3.set_xticklabels([str(a) for a in anios], fontsize=9)
+            # Marcas en el eje Y
+            paso_y = 5
+            y_min = np.floor(df_temp["Promedio"].min() / paso_y) * paso_y
+            y_max = np.ceil(df_temp["Promedio"].max() / paso_y) * paso_y
+            yticks_vals = np.arange(y_min, y_max + paso_y, paso_y)
+            ax3.set_yticks(yticks_vals)
+            ax3.set_yticklabels([f"{y:g}" for y in yticks_vals], fontsize=9)
+            ax3.grid(False)
+            ax3.tick_params(axis="both", which="both", direction="out", length=5, width=1.2, color="#1e3a8a", bottom=True, left=True,)        
+            ax3.set_title("Promedio anual de PM10 en Colombia", fontsize=12, fontweight="bold")
             ax3.set_xlabel("Año de monitoreo", fontsize=10)
             ax3.set_ylabel("Concentración promedio (µg/m³)", fontsize=10)
-            ax3.set_xticks(sorted(df_temp["Año"].unique()))
-            ax3.grid(False)
             plt.tight_layout()
 
             st.pyplot(fig3)
-            st.markdown("<p style='font-size: 14px; color: #334155;'>📌 <b>Lectura:</b> Se ve una disminución del promedio anual nacional de PM10 durante el periodo del 2011 al 2025.</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 16px; color: #334155;'>📌 <b>Lectura:</b> Se ve una disminución del promedio anual nacional de PM10 durante el periodo del 2011 al 2025.</p>", unsafe_allow_html=True)
 
 # TAB 3: Validación estadística (PM10 vs PM2.5)
 
