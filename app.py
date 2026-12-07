@@ -19,9 +19,9 @@ sns.set_theme(style="whitegrid")
 ## 2. CARGA Y LIMPIEZA DE DATOS
 
 @st.cache_data
-def cargar_datos():
-    datos = pd.read_csv("Calidad_del_Aire_en_Colombia.csv")
-
+def cargar_datos(ruta_csv: str = "Calidad_del_Aire_en_Colombia.csv") -> pd.DataFrame:
+    datos = pd.read_csv(ruta_csv, encoding="utf-8", low_memory=False)
+    
     # Limpieza de tipos de datos y nulos esenciales
     datos["Año"] = pd.to_numeric(datos["Año"], errors="coerce")
     datos["Promedio"] = pd.to_numeric(datos["Promedio"], errors="coerce")
@@ -99,7 +99,7 @@ if dff.empty:
 
 ## 4. TITULO Y MÉTRICAS CLAVE
 
-st.title("¿Cómo ha sido la calidad del aire en Colombia del 2011–2025?")
+st.title(f"¿Cómo ha sido la calidad del aire en Colombia ({rango_anio[0]}–{rango_anio[1]})?")
 st.write(
     "Este tablero presenta las mediciones del IDEAM (Instituto de Estudios Ambientales) sobre los contaminantes **PM10** y **PM2.5** en Colombia. "
     "Estos contaminantes son partículas muy pequeñas de polvo, humo o ceniza que flotan en el aire que pueden respirarse y hacer daño a la salud. "
@@ -154,7 +154,7 @@ with tab1:
 # TAB 2 : Visualizaciones (Enfocadas en PM10)
 with tab2:
     st.header("Tres datos importantes de PM10")
-    st.write("Estas gráficas muestran únicamente los datos del contaminate **PM10** que cumplen con los filtros seleccionados.")
+    st.write("Estas gráficas muestran únicamente los datos del contaminante **PM10** que cumplen con los filtros seleccionados.")
 
     # Subconjunto filtrado específicamente para PM10
     dff_pm10 = dff[dff["Variable"] == "PM10"].copy()
@@ -292,7 +292,7 @@ with tab4:
     * **Predominio de monitoreo continuo:** cerca del **90%** de las mediciones registradas de PM10 provienen de estaciones de monitoreo de tipo **Fija**, lo que demuestra que el seguimiento de la calidad del aire en el país se apoya en infraestructura permanente.
     * **Valores altos puntuales:** la mayor parte de las mediciones de PM10 se ubica en un rango moderado, pero existen picos con concentraciones bastante más altas que elevan el promedio general.
     * **Descenso de la cantidad de PM10:** a lo largo de los años analizados, el promedio anual de PM10 ha disminuido.
-    * **PM10 mayor que PM2.5:** el promedio de PM10 es mayor que el de PM2.5 y respalda la relación que indica que PM2.5 está retenida dentro del material particulado más grueso.
+    * **PM10 mayor que PM2.5:** el promedio de PM10 es mayor que el de PM2.5 y es necesario recordar que PM2.5 hace parte de PM10.
 
     ### ¿Qué significa esto?
     Aunque los datos se ubican dentro de los valores permisibles fijados por la norma colombiana (Resolución 2254 de 2017: 50 µg/m³ para PM10), la presencia constante de picos elevados podrían implicar riesgos para la salud respiratoria. Y, además, las concentraciones registradas se mantienen por encima de las recomendaciones de la Organización Mundial de la Salud (15 µg/m³).
